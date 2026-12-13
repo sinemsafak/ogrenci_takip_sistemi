@@ -568,3 +568,167 @@
     margin: 16px;
   }
 }
+/* ==========================================
+   MODERN CRUD BUTONLARI
+   ========================================== */
+
+.users-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.users-edit-button,
+.users-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.users-edit-button {
+  border: 1px solid #cbd5e1;
+  color: #2563eb;
+}
+
+.users-delete-button {
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.users-edit-button:hover:not(:disabled) {
+  background-color: #eff6ff;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.users-delete-button:hover:not(:disabled) {
+  background-color: #fef2f2;
+  border-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.users-row-actions button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.users-primary-button,
+.users-secondary-button,
+.users-danger-button {
+  border-radius: 8px;
+  min-height: 42px;
+  font-size: 13px;
+}
+
+.users-table {
+  min-width: 720px;
+}
+
+/* ==========================================
+   MODAL PENCERE TASARIMI
+   ========================================== */
+
+.users-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+
+.users-modal-content {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+  animation: users-modal-open 0.2s ease;
+}
+
+@keyframes users-modal-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modal içindeki form */
+.users-modal-content .user-form-card {
+  padding: 28px;
+  border: none;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.users-modal-content .user-form {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.users-modal-content .user-form-header {
+  margin-bottom: 22px;
+}
+
+.users-modal-content .user-form-header h2 {
+  font-size: 23px;
+}
+
+.users-modal-content .user-form-group input,
+.users-modal-content .user-form-group select {
+  height: 46px;
+}
+
+.users-modal-content .user-form-actions {
+  margin-top: 8px;
+}
+
+/* Silme onay penceresi */
+.users-modal-content .users-delete-confirm {
+  padding: 28px;
+  border: none;
+  border-radius: 16px;
+}
+
+.users-modal-content .user-form-error {
+  margin-top: 12px;
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 600px) {
+  .users-modal-overlay {
+    padding: 12px;
+  }
+
+  .users-modal-content {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .users-modal-content .user-form-card,
+  .users-modal-content .users-delete-confirm {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .users-modal-content {
+    animation: none;
+  }
+}
