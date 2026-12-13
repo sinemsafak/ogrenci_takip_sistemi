@@ -1,6 +1,6 @@
 
 /* ==========================================
-   KULLANICI YÖNETİMİ GENEL TASARIMI
+   KULLANICI YÖNETİMİ - GENEL TASARIM
    ========================================== */
 
 .users-page {
@@ -11,7 +11,6 @@
   min-width: 0;
 }
 
-/* Sayfa başlığı ve buton alanı */
 .users-page-header {
   display: flex;
   align-items: center;
@@ -21,7 +20,7 @@
 }
 
 .users-page-title h2 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: #172554;
   font-size: 28px;
   font-weight: 700;
@@ -34,30 +33,112 @@
   line-height: 1.6;
 }
 
-/* Yenile butonu */
-.users-refresh-button {
+.users-page-actions {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================
+   ORTAK BUTON TASARIMLARI
+   ========================================== */
+
+.users-primary-button,
+.users-secondary-button,
+.users-danger-button,
+.users-refresh-button,
+.users-clear-button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 18px;
-  border: 1px solid #cbd5e1;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
   border-radius: 8px;
-  background-color: #ffffff;
-  color: #172554;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
-.users-refresh-button:hover:not(:disabled) {
-  background-color: #dbeafe;
+/* Lacivert ana işlem butonu */
+.users-primary-button {
+  background-color: #172554;
+  color: #ffffff;
 }
 
-.users-refresh-button:disabled {
-  opacity: 0.6;
+.users-primary-button:hover:not(:disabled) {
+  background-color: #1e3a8a;
+}
+
+/* İptal, yenile ve filtre temizleme butonları */
+.users-secondary-button,
+.users-refresh-button,
+.users-clear-button {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.users-secondary-button:hover:not(:disabled),
+.users-refresh-button:hover:not(:disabled),
+.users-clear-button:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Kırmızı silme butonu */
+.users-danger-button {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.users-danger-button:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+/* Pasif butonlar */
+.users-page button:disabled,
+.users-modal-content button:disabled {
+  opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* Klavye erişilebilirliği */
+.users-page button:focus-visible,
+.users-modal-content button:focus-visible,
+.users-table-wrapper:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   BAŞARI MESAJI
+   ========================================== */
+
+.users-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background-color: #f0fdf4;
+  color: #15803d;
+  font-size: 14px;
+}
+
+.users-success button {
+  padding: 0 5px;
+  border: none;
+  background: transparent;
+  color: #15803d;
+  font-size: 24px;
+  cursor: pointer;
 }
 
 /* ==========================================
@@ -74,8 +155,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px;
   min-width: 0;
+  padding: 24px;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -95,7 +176,7 @@
 }
 
 /* ==========================================
-   ARAMA VE FİLTRELEME ALANI
+   ARAMA VE FİLTRELEME
    ========================================== */
 
 .users-filter-card {
@@ -109,7 +190,6 @@
   border-radius: 12px;
 }
 
-/* Filtre grupları */
 .users-filter-group {
   display: flex;
   flex-direction: column;
@@ -128,7 +208,6 @@
   font-weight: 600;
 }
 
-/* Arama kutusu */
 .users-search-wrapper {
   position: relative;
   display: flex;
@@ -142,25 +221,10 @@
   pointer-events: none;
 }
 
-.users-search-wrapper input {
-  width: 100%;
-  min-width: 0;
-  height: 44px;
-  padding: 10px 12px 10px 42px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background-color: #ffffff;
-  color: #1e293b;
-  font-size: 14px;
-}
-
-.users-search-wrapper input::placeholder {
-  color: #94a3b8;
-}
-
-/* Kullanıcı türü seçim kutusu */
+.users-search-wrapper input,
 .users-filter-group select {
   width: 100%;
+  min-width: 0;
   height: 44px;
   padding: 10px 12px;
   border: 1px solid #cbd5e1;
@@ -169,35 +233,29 @@
   color: #1e293b;
   font-family: inherit;
   font-size: 14px;
+}
+
+.users-search-wrapper input {
+  padding-left: 42px;
+}
+
+.users-search-wrapper input::placeholder {
+  color: #94a3b8;
+}
+
+.users-filter-group select {
   cursor: pointer;
 }
 
-/* Seçilen alanların görünümü */
 .users-search-wrapper input:focus,
 .users-filter-group select:focus {
-  outline: 2px solid #2563eb;
-  outline-offset: 1px;
-}
-
-/* Filtreleri temizleme butonu */
-.users-clear-button {
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background-color: #f8fafc;
-  color: #475569;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.users-clear-button:hover {
-  background-color: #e2e8f0;
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 /* ==========================================
-   KULLANICI LİSTESİ KARTI
+   KULLANICI LİSTESİ
    ========================================== */
 
 .users-list-card {
@@ -231,7 +289,6 @@
    KULLANICI TABLOSU
    ========================================== */
 
-/* Mobil ekranlarda yalnızca tablo kaydırılır. */
 .users-table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -239,12 +296,11 @@
 
 .users-table {
   width: 100%;
-  min-width: 650px;
+  min-width: 720px;
   border-collapse: collapse;
   text-align: left;
 }
 
-/* Tablo başlıkları */
 .users-table thead {
   background-color: #f8fafc;
 }
@@ -258,9 +314,8 @@
   white-space: nowrap;
 }
 
-/* Tablo hücreleri */
 .users-table td {
-  padding: 18px 20px;
+  padding: 16px 20px;
   color: #334155;
   font-size: 14px;
   border-bottom: 1px solid #e2e8f0;
@@ -271,23 +326,26 @@
   border-bottom: none;
 }
 
-/* Fare satırın üzerine geldiğinde */
 .users-table tbody tr:hover {
   background-color: #f8fafc;
 }
 
-/* Kullanıcı ID bilgisi */
 .users-id {
   color: #64748b;
   font-size: 13px;
   font-weight: 500;
 }
 
-/* Kullanıcı adı alanı */
 .users-name {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.users-name-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .users-name strong {
@@ -297,7 +355,11 @@
   overflow-wrap: anywhere;
 }
 
-/* Kullanıcı adının ilk harfini gösteren simge */
+.users-name-info small {
+  color: #64748b;
+  font-size: 11px;
+}
+
 .users-avatar {
   display: flex;
   align-items: center;
@@ -312,7 +374,6 @@
   font-weight: 700;
 }
 
-/* E-posta adresi */
 .users-email {
   color: #64748b;
   font-size: 13px;
@@ -320,7 +381,7 @@
 }
 
 /* ==========================================
-   KULLANICI TÜRÜ ETİKETLERİ
+   HESAP TÜRÜ ETİKETLERİ
    ========================================== */
 
 .users-role {
@@ -334,37 +395,374 @@
   white-space: nowrap;
 }
 
-/* Yönetici */
 .users-role.admin {
   background-color: #dbeafe;
   color: #1e40af;
 }
 
-/* Öğrenci */
 .users-role.student {
   background-color: #dcfce7;
   color: #15803d;
 }
 
-/* Öğretmen */
 .users-role.teacher {
   background-color: #f3e8ff;
   color: #7e22ce;
 }
 
-/* Veli */
 .users-role.parent {
   background-color: #ffedd5;
   color: #c2410c;
 }
 
-/* Tablo altındaki kullanıcı sayısı */
+/* ==========================================
+   TABLO İŞLEM BUTONLARI
+   ========================================== */
+
+.users-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.users-edit-button,
+.users-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.users-edit-button {
+  border: 1px solid #bfdbfe;
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.users-edit-button:hover:not(:disabled) {
+  background-color: #dbeafe;
+  border-color: #2563eb;
+}
+
+.users-delete-button {
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.users-delete-button:hover:not(:disabled) {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+}
+
+.users-row-actions button svg {
+  width: 18px;
+  height: 18px;
+}
+
 .users-list-footer {
   padding: 18px 24px;
   border-top: 1px solid #e2e8f0;
-  background-color: #ffffff;
   color: #64748b;
   font-size: 13px;
+}
+
+/* ==========================================
+   MODAL PENCERE
+   ========================================== */
+
+.users-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+
+.users-modal-content {
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+  animation: users-modal-open 0.2s ease;
+}
+
+@keyframes users-modal-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   EKLEME VE DÜZENLEME FORMU
+   ========================================== */
+
+.user-form-card {
+  position: relative;
+  width: 100%;
+  padding: 28px;
+  border: none;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+/* Form başlığı */
+.user-form-header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-right: 38px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.user-form-header h2 {
+  margin: 0 0 8px;
+  color: #172554;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.user-form-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Sağ üst köşedeki kapatma butonu */
+.user-form-close,
+.user-form-close-button,
+.user-form-header button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.user-form-header button:hover:not(:disabled) {
+  background-color: #e2e8f0;
+  color: #172554;
+}
+
+/* Form alanlarını alt alta hizalıyoruz. */
+.user-form,
+.users-modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.user-form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.user-form-group label,
+.users-modal-content form label {
+  display: block;
+  margin-bottom: 2px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Form giriş kutuları */
+.user-form-group input,
+.user-form-group select,
+.users-modal-content form input,
+.users-modal-content form select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.user-form-group input:focus,
+.user-form-group select:focus,
+.users-modal-content form input:focus,
+.users-modal-content form select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.user-form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.user-form-group input:disabled,
+.user-form-group select:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.user-form-group small,
+.user-form-help,
+.user-form-hint {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   FORM İPTAL VE KAYDET BUTONLARI
+   ========================================== */
+
+.user-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.user-form-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-form-actions button:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+.user-form-actions button[type="submit"],
+.user-form-actions .users-primary-button,
+.user-form-actions .user-form-submit {
+  border-color: #172554;
+  background-color: #172554;
+  color: #ffffff;
+}
+
+.user-form-actions button[type="submit"]:hover:not(:disabled),
+.user-form-actions .users-primary-button:hover:not(:disabled),
+.user-form-actions .user-form-submit:hover:not(:disabled) {
+  background-color: #1e3a8a;
+}
+
+/* Form hata mesajı */
+.user-form-error {
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   SİLME ONAY PENCERESİ
+   ========================================== */
+
+.users-delete-confirm {
+  padding: 28px;
+  background-color: #ffffff;
+  border-radius: 16px;
+}
+
+.users-delete-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.users-delete-confirm h2 {
+  margin: 0 0 12px;
+  color: #172554;
+  font-size: 23px;
+}
+
+.users-delete-confirm p {
+  margin: 0 0 12px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.users-delete-confirm .users-delete-warning {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-form-actions .users-danger-button {
+  border-color: #dc2626;
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.user-form-actions .users-danger-button:hover:not(:disabled) {
+  background-color: #b91c1c;
 }
 
 /* ==========================================
@@ -387,7 +785,6 @@
   margin: 0;
 }
 
-/* Dönen yüklenme simgesi */
 .users-spinner {
   width: 36px;
   height: 36px;
@@ -404,7 +801,7 @@
 }
 
 /* ==========================================
-   HATA MESAJI
+   HATA VE BOŞ LİSTE
    ========================================== */
 
 .users-error {
@@ -430,19 +827,11 @@
 .users-error button {
   padding: 10px 16px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: #b91c1c;
   color: #ffffff;
   cursor: pointer;
 }
-
-.users-error button:hover {
-  background-color: #991b1b;
-}
-
-/* ==========================================
-   KULLANICI BULUNAMADI EKRANI
-   ========================================== */
 
 .users-empty {
   display: flex;
@@ -469,41 +858,19 @@
   margin: 0;
   color: #64748b;
   font-size: 14px;
-  line-height: 1.6;
-}
-
-/* Klavye ile erişilebilirlik */
-.users-page button:focus-visible,
-.users-table-wrapper:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-}
-
-/* Hareket azaltma tercihi */
-@media (prefers-reduced-motion: reduce) {
-  .users-spinner {
-    animation: none;
-  }
 }
 
 /* ==========================================
-   TABLET VE MOBİL TASARIM
+   MOBİL UYUMLULUK
    ========================================== */
 
 @media (max-width: 768px) {
-
   .users-page-title h2 {
     font-size: 23px;
   }
 
-  .users-summary-card {
-    padding: 18px;
-  }
-
-  .users-filter-card {
-    padding: 18px;
-  }
-
+  .users-summary-card,
+  .users-filter-card,
   .users-list-header {
     padding: 18px;
   }
@@ -515,13 +882,20 @@
 }
 
 @media (max-width: 600px) {
-
   .users-page {
     gap: 18px;
   }
 
   .users-page-title h2 {
     font-size: 21px;
+  }
+
+  .users-page-actions {
+    width: 100%;
+  }
+
+  .users-page-actions button {
+    flex: 1;
   }
 
   .users-summary {
@@ -551,168 +925,11 @@
     min-width: 0;
   }
 
-  .users-clear-button {
-    width: 100%;
-  }
-
-  .users-list-header {
-    padding: 16px;
-  }
-
+  .users-list-header,
   .users-list-footer {
     padding: 16px;
-    font-size: 12px;
   }
 
-  .users-error {
-    margin: 16px;
-  }
-}
-/* ==========================================
-   MODERN CRUD BUTONLARI
-   ========================================== */
-
-.users-row-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.users-edit-button,
-.users-delete-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: 8px;
-  background-color: #ffffff;
-  transition: all 0.2s ease;
-}
-
-.users-edit-button {
-  border: 1px solid #cbd5e1;
-  color: #2563eb;
-}
-
-.users-delete-button {
-  border: 1px solid #fecaca;
-  color: #dc2626;
-}
-
-.users-edit-button:hover:not(:disabled) {
-  background-color: #eff6ff;
-  border-color: #2563eb;
-  transform: translateY(-1px);
-}
-
-.users-delete-button:hover:not(:disabled) {
-  background-color: #fef2f2;
-  border-color: #dc2626;
-  transform: translateY(-1px);
-}
-
-.users-row-actions button svg {
-  width: 18px;
-  height: 18px;
-}
-
-.users-primary-button,
-.users-secondary-button,
-.users-danger-button {
-  border-radius: 8px;
-  min-height: 42px;
-  font-size: 13px;
-}
-
-.users-table {
-  min-width: 720px;
-}
-
-/* ==========================================
-   MODAL PENCERE TASARIMI
-   ========================================== */
-
-.users-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background-color: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(3px);
-  overflow-y: auto;
-}
-
-.users-modal-content {
-  width: 100%;
-  max-width: 520px;
-  max-height: calc(100dvh - 40px);
-  overflow-y: auto;
-  border-radius: 16px;
-  background-color: #ffffff;
-  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
-  animation: users-modal-open 0.2s ease;
-}
-
-@keyframes users-modal-open {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Modal içindeki form */
-.users-modal-content .user-form-card {
-  padding: 28px;
-  border: none;
-  border-radius: 16px;
-  box-shadow: none;
-}
-
-.users-modal-content .user-form {
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
-.users-modal-content .user-form-header {
-  margin-bottom: 22px;
-}
-
-.users-modal-content .user-form-header h2 {
-  font-size: 23px;
-}
-
-.users-modal-content .user-form-group input,
-.users-modal-content .user-form-group select {
-  height: 46px;
-}
-
-.users-modal-content .user-form-actions {
-  margin-top: 8px;
-}
-
-/* Silme onay penceresi */
-.users-modal-content .users-delete-confirm {
-  padding: 28px;
-  border: none;
-  border-radius: 16px;
-}
-
-.users-modal-content .user-form-error {
-  margin-top: 12px;
-}
-
-/* Mobil uyumluluk */
-@media (max-width: 600px) {
   .users-modal-overlay {
     padding: 12px;
   }
@@ -721,13 +938,27 @@
     max-height: calc(100dvh - 24px);
   }
 
-  .users-modal-content .user-form-card,
-  .users-modal-content .users-delete-confirm {
+  .user-form-card,
+  .users-delete-confirm {
     padding: 20px;
+  }
+
+  .user-form-header h2 {
+    font-size: 20px;
+  }
+
+  .user-form-actions button {
+    flex: 1;
+  }
+
+  .users-error {
+    margin: 16px;
   }
 }
 
+/* Hareket azaltma tercihi */
 @media (prefers-reduced-motion: reduce) {
+  .users-spinner,
   .users-modal-content {
     animation: none;
   }
