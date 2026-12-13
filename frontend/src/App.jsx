@@ -1,9 +1,13 @@
+
 // React özelliklerini içeri aktarıyoruz.
 import { useState, useEffect } from "react";
 
 // Uygulama sayfalarını içeri aktarıyoruz.
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+
+// Ortak sayfa iskeletini içeri aktarıyoruz.
+import MainLayout from "./layouts/MainLayout";
 
 // Kimlik doğrulama fonksiyonlarını içeri aktarıyoruz.
 import {
@@ -30,6 +34,9 @@ function App() {
 
   // Oturumun sona erdiğini belirten mesaj.
   const [sessionMessage, setSessionMessage] = useState("");
+
+  // Kullanıcının görüntülediği aktif sayfa.
+  const [activePage, setActivePage] = useState("dashboard");
 
   // Kullanıcının giriş yapıp yapmadığını belirliyoruz.
   const isAuthenticated = Boolean(user);
@@ -76,7 +83,6 @@ function App() {
   // Kullanıcı giriş yaptıktan sonra düzenli oturum kontrolü.
   useEffect(() => {
 
-    // Giriş yapılmamışsa kontrol başlatmıyoruz.
     if (!isAuthenticated) {
       return;
     }
@@ -106,6 +112,7 @@ function App() {
         if (!currentUser) {
 
           setUser(null);
+          setActivePage("dashboard");
 
           setSessionMessage(
             "Oturumunuz sona erdi. Lütfen tekrar giriş yapınız."
@@ -116,11 +123,23 @@ function App() {
           // Kullanıcı bilgilerini güncelliyoruz.
           setUser(currentUser);
 
+          // Yönetici yetkisi kaldırılmışsa kullanıcılar
+          // sayfasına erişimi engelliyoruz.
+          if (currentUser.type !== "admin") {
+
+            setActivePage((previousPage) =>
+              previousPage === "users"
+                ? "dashboard"
+                : previousPage
+            );
+
+          }
+
         }
 
       } catch (error) {
 
-        // Bağlantı hatasında oturumun geçersiz olduğunu varsaymıyoruz.
+        // Bağlantı hatasında hata ekranını gösteriyoruz.
         if (!cancelled) {
           setUser(null);
           setError(error.message);
@@ -136,7 +155,7 @@ function App() {
     // Her 30 saniyede bir oturum kontrolü yapıyoruz.
     const intervalId = setInterval(validateSession, 30000);
 
-    // Kullanıcı sekmeye geri döndüğünde de oturumu kontrol ediyoruz.
+    // Kullanıcı sekmeye geri döndüğünde oturumu kontrol ediyoruz.
     function handleVisibilityChange() {
 
       if (document.visibilityState === "visible") {
@@ -181,6 +200,9 @@ function App() {
     setError("");
     setSessionMessage("");
 
+    // Her yeni girişte Dashboard sayfasını açıyoruz.
+    setActivePage("dashboard");
+
   }
 
   // Kullanıcının çıkış yapmasını sağlıyoruz.
@@ -191,6 +213,7 @@ function App() {
     setUser(null);
     setError("");
     setSessionMessage("");
+    setActivePage("dashboard");
 
   }
 
@@ -201,6 +224,76 @@ function App() {
     setLoading(true);
 
     setRetryCount((previousCount) => previousCount + 1);
+
+  }
+
+  // Menü üzerinden sayfa değiştirme fonksiyonu.
+  function handleNavigate(page) {
+
+    // Geçerli sayfaları belirliyoruz.
+    const allowedPages = [
+      "dashboard",
+      "users",
+      "settings"
+    ];
+
+    // Giriş yapılmamışsa veya sayfa geçersizse işlem yapmıyoruz.
+    if (!user || !allowedPages.includes(page)) {
+      return;
+    }
+
+    // Kullanıcı yönetimine yalnızca admin erişebilir.
+    if (page === "users" && user.type !== "admin") {
+      return;
+    }
+
+    // Aktif sayfayı değiştiriyoruz.
+    setActivePage(page);
+
+  }
+
+  // Aktif sayfanın içeriğini belirliyoruz.
+  function renderPage() {
+
+    switch (activePage) {
+
+      case "users":
+
+        // Kullanıcı yönetimi için ek yetki kontrolü.
+        if (user.type !== "admin") {
+          return <Dashboard user={user} />;
+        }
+
+        // Kullanıcılar sayfası sonraki aşamada geliştirilecek.
+        return (
+          <section className="profile-card">
+            <h2>Kullanıcı Yönetimi</h2>
+            <p>
+              Kullanıcı ekleme, listeleme, düzenleme
+              ve silme işlemleri burada yer alacaktır.
+            </p>
+          </section>
+        );
+
+      case "settings":
+
+        // Ayarlar sayfası sonraki aşamada geliştirilecek.
+        return (
+          <section className="profile-card">
+            <h2>Hesap Ayarları</h2>
+            <p>
+              Kullanıcı bilgileri ve şifre değiştirme
+              işlemleri burada yer alacaktır.
+            </p>
+          </section>
+        );
+
+      case "dashboard":
+      default:
+
+        return <Dashboard user={user} />;
+
+    }
 
   }
 
@@ -244,13 +337,20 @@ function App() {
     );
   }
 
-  // Geçerli oturum varsa kullanıcı panelini gösteriyoruz.
+  // Geçerli oturum varsa ortak Layout'u gösteriyoruz.
   if (user) {
     return (
-      <Dashboard
+      <MainLayout
         user={user}
+        activePage={activePage}
+        onNavigate={handleNavigate}
         onLogout={handleLogout}
-      />
+      >
+
+        {/* Seçilen sayfanın içeriğini gösteriyoruz. */}
+        {renderPage()}
+
+      </MainLayout>
     );
   }
 
@@ -268,4 +368,5 @@ function App() {
   );
 }
 
+// App bileşenini dışarı aktarıyoruz.
 export default App;
