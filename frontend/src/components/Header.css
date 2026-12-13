@@ -1,0 +1,180 @@
+
+/* Header genel tasarımı */
+.main-header {
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 20px 28px;
+}
+
+/* Header içerisindeki ana alan */
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Sayfa başlığı */
+.header-title {
+  min-width: 0;
+}
+
+.header-title h1 {
+  margin: 0;
+  color: #172554;
+  font-size: 24px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Sayfa başlığının altındaki açıklama */
+.header-title p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Kullanıcı ve çıkış butonu alanı */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* Kullanıcı bilgileri */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Kullanıcı ikonunun bulunduğu daire */
+.header-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  color: #172554;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kullanıcı adı ve hesap türü */
+.header-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.header-user-info strong {
+  color: #1e293b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.header-user-info span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Çıkış yap butonu */
+.header-logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #172554;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+/* Fare butonun üzerine geldiğinde */
+.header-logout-button:hover:not(:disabled) {
+  background-color: #1e3a8a;
+}
+
+/* Çıkış işlemi devam ederken */
+.header-logout-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Klavye ile buton seçildiğinde */
+.header-logout-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* Hata mesajı */
+.header-error {
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet ve mobil cihazlara uyum */
+@media (max-width: 768px) {
+  .main-header {
+    padding: 16px;
+  }
+
+  .header-title h1 {
+    font-size: 20px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .header-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-user-info {
+    display: none;
+  }
+
+  .header-logout-button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Küçük telefon ekranları */
+@media (max-width: 480px) {
+  .header-content {
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    width: 100%;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-user-info {
+    display: flex;
+  }
+}
