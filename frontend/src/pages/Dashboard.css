@@ -1,202 +1,307 @@
 
 /* ==========================================
-   DASHBOARD GENEL TASARIMI
+   DASHBOARD İSTATİSTİK ALANI
    ========================================== */
 
-.dashboard-page {
+.statistics-section {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  width: 100%;
+  gap: 20px;
   min-width: 0;
 }
 
-/* Karşılama alanı */
-.dashboard-welcome {
-  margin-bottom: 4px;
+/* İstatistik başlığı */
+.statistics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
-.dashboard-welcome h2 {
-  margin: 0 0 10px;
+.statistics-header h2 {
+  margin: 0 0 8px;
   color: #172554;
-  font-size: 28px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
+  font-size: 21px;
 }
 
-.dashboard-welcome p {
+.statistics-header p {
   margin: 0;
   color: #64748b;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Yenile butonu */
+.statistics-refresh {
+  padding: 10px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #172554;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.statistics-refresh:hover:not(:disabled) {
+  background-color: #dbeafe;
+}
+
+.statistics-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.statistics-refresh:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
 
 /* ==========================================
-   KULLANICI BİLGİLERİ KARTI
+   İSTATİSTİK KARTLARI
    ========================================== */
 
-.profile-card {
-  width: 100%;
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 190px), 1fr)
+  );
+  gap: 18px;
+}
+
+/* Her bir istatistik kartı */
+.statistics-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   min-width: 0;
-  padding: 26px;
+  padding: 22px;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
 }
 
-.profile-card h2 {
-  color: #172554;
-  font-size: 20px;
-  margin: 0 0 12px;
-}
-
-.profile-card p {
-  color: #64748b;
-  line-height: 1.6;
-}
-
-/* Kart başlığı */
-.profile-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-bottom: 20px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.profile-header h2 {
-  margin: 0;
-}
-
-/* Kullanıcı ikonu */
-.profile-icon {
+/* İstatistik ikonları */
+.statistics-icon {
   width: 52px;
   height: 52px;
-  flex-shrink: 0;
   border-radius: 12px;
-  background-color: #dbeafe;
-  color: #172554;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Kullanıcı bilgilerinin yerleşimi */
-.profile-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+/* Toplam kullanıcı rengi */
+.statistics-icon.total {
+  background-color: #dbeafe;
+  color: #2563eb;
 }
 
-/* Her bir kullanıcı bilgisi */
-.profile-item {
+/* Öğrenci rengi */
+.statistics-icon.student {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+/* Öğretmen rengi */
+.statistics-icon.teacher {
+  background-color: #f3e8ff;
+  color: #7e22ce;
+}
+
+/* Veli rengi */
+.statistics-icon.parent {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+/* Yönetici rengi */
+.statistics-icon.admin {
+  background-color: #e0e7ff;
+  color: #172554;
+}
+
+/* İstatistik başlığı ve sayı */
+.statistics-info {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 9px;
-  min-width: 0;
-  padding: 18px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: 10px;
 }
 
-.profile-item span {
+.statistics-info span {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.statistics-info strong {
+  color: #172554;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   KULLANICI DAĞILIMI
+   ========================================== */
+
+.distribution-card {
+  min-width: 0;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.distribution-card h2 {
+  margin: 0 0 8px;
+  color: #172554;
+  font-size: 20px;
+}
+
+.distribution-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Yatay dağılım grafiği */
+.distribution-bar {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  margin: 24px 0;
+  background-color: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.distribution-segment {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+/* Grafik renkleri */
+.distribution-segment.student,
+.distribution-dot.student {
+  background-color: #16a34a;
+}
+
+.distribution-segment.teacher,
+.distribution-dot.teacher {
+  background-color: #9333ea;
+}
+
+.distribution-segment.parent,
+.distribution-dot.parent {
+  background-color: #ea580c;
+}
+
+.distribution-segment.admin,
+.distribution-dot.admin {
+  background-color: #172554;
+}
+
+/* Grafik açıklamaları */
+.distribution-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.distribution-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   color: #64748b;
   font-size: 13px;
 }
 
-.profile-item strong {
-  color: #1e293b;
-  font-size: 15px;
-  font-weight: 600;
-  max-width: 100%;
-  overflow-wrap: anywhere;
+.distribution-item strong {
+  margin-left: auto;
+  color: #172554;
+  font-size: 13px;
 }
 
-/* Kullanıcı türü etiketi */
-.profile-item .profile-role {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background-color: #dbeafe;
-  color: #1e40af;
-  font-size: 13px;
+.distribution-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 50%;
 }
 
 /* ==========================================
-   OTURUM DURUMU
+   YÜKLENME VE HATA MESAJLARI
    ========================================== */
 
-.session-status {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 24px;
-  padding: 12px 14px;
-  border: 1px solid #bbf7d0;
-  border-radius: 8px;
-  background-color: #f0fdf4;
-  color: #15803d;
-  font-size: 13px;
+.statistics-loading {
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #64748b;
+  text-align: center;
+  font-size: 14px;
 }
 
-.status-dot {
-  width: 9px;
-  height: 9px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background-color: #16a34a;
+.statistics-error {
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
 }
 
 /* ==========================================
    MOBİL CİHAZLARA UYUM
    ========================================== */
 
-@media (max-width: 768px) {
-
-  .dashboard-welcome h2 {
-    font-size: 23px;
-  }
-
-  .profile-card {
-    padding: 20px;
-  }
-
-  .profile-details {
-    gap: 12px;
-  }
-}
-
 @media (max-width: 600px) {
 
-  .dashboard-page {
-    gap: 18px;
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  .dashboard-welcome h2 {
-    font-size: 21px;
+  .statistics-card {
+    padding: 16px;
+    gap: 12px;
   }
 
-  .dashboard-welcome p {
-    font-size: 14px;
+  .statistics-card.total {
+    grid-column: 1 / -1;
   }
 
-  .profile-card {
+  .statistics-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .statistics-info strong {
+    font-size: 26px;
+  }
+
+  .statistics-info span {
+    font-size: 12px;
+  }
+
+  .distribution-card {
     padding: 16px;
   }
 
-  .profile-details {
+  .distribution-legend {
     grid-template-columns: 1fr;
   }
 
-  .profile-header h2 {
-    font-size: 18px;
+  .statistics-header h2 {
+    font-size: 19px;
   }
 
-  .profile-item {
-    padding: 14px;
-  }
 }
