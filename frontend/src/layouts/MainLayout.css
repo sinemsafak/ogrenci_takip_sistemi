@@ -1,0 +1,95 @@
+
+/* ==========================================
+   ANA LAYOUT TASARIMI
+   ========================================== */
+
+/* Uygulamanın tamamını kapsayan alan */
+.main-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+}
+
+/* Sidebar'ın sağ tarafındaki ana alan */
+.main-layout-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   SAYFA İÇERİK ALANI
+   ========================================== */
+
+/* Dashboard, Kullanıcılar ve Ayarlar içerikleri */
+.main-layout-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+}
+
+/* ==========================================
+   FOOTER TASARIMI
+   ========================================== */
+
+/* Sayfanın alt bilgi alanı */
+.main-layout-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 28px;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Footer paragrafı */
+.main-layout-footer p {
+  margin: 0;
+}
+
+/* ==========================================
+   TABLET VE MOBİL TASARIM
+   ========================================== */
+
+@media (max-width: 768px) {
+
+  /* Mobil cihazlarda sol menü üst tarafa geçer. */
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .main-layout-body {
+    min-height: 0;
+  }
+
+  /* İçerik boşluklarını küçültüyoruz. */
+  .main-layout-content {
+    padding: 20px 16px;
+  }
+
+  .main-layout-footer {
+    padding: 16px;
+  }
+}
+
+/* Küçük telefon ekranları */
+@media (max-width: 480px) {
+
+  .main-layout-content {
+    padding: 16px 12px;
+  }
+
+  .main-layout-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+}
