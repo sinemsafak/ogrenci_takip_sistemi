@@ -1,3 +1,4 @@
+
 // Şifreleri güvenli şekilde karşılaştırmak için bcrypt kullanıyoruz.
 const bcrypt = require("bcrypt");
 
@@ -32,7 +33,7 @@ async function login(req, res) {
 
     // Kullanıcıyı e-posta adresine göre veritabanında arıyoruz.
     const [users] = await db.execute(
-      "SELECT id, username, email, password FROM users WHERE email = ? LIMIT 1",
+      "SELECT id, username, email, password, type FROM users WHERE email = ? LIMIT 1",
       [email.trim()]
     );
 
@@ -61,6 +62,7 @@ async function login(req, res) {
     }
 
     // Kullanıcı kimliğiyle JWT oluşturuyoruz.
+    // Şifre ve kullanıcı rolü JWT içerisine eklenmiyor.
     const token = jwt.sign(
       { sub: String(user.id) },
       process.env.JWT_SECRET,
@@ -86,7 +88,8 @@ async function login(req, res) {
       user: {
         id: user.id,
         username: user.username,
-        email: user.email
+        email: user.email,
+        type: user.type
       }
     });
 
@@ -111,9 +114,9 @@ async function me(req, res) {
     const userId = req.user.id;
 
     // Kullanıcının güncel bilgilerini veritabanından alıyoruz.
-    // Güvenlik nedeniyle password alanını sorgulamıyoruz.
+    // Şifre alanını kesinlikle sorgulamıyoruz.
     const [users] = await db.execute(
-      "SELECT id, username, email FROM users WHERE id = ? LIMIT 1",
+      "SELECT id, username, email, type FROM users WHERE id = ? LIMIT 1",
       [userId]
     );
 
@@ -125,7 +128,7 @@ async function me(req, res) {
       });
     }
 
-    // Giriş yapmış kullanıcının bilgilerini döndürüyoruz.
+    // Giriş yapmış kullanıcının güncel bilgilerini döndürüyoruz.
     return res.status(200).json({
       success: true,
       user: users[0]
@@ -164,7 +167,7 @@ function logout(req, res) {
 
 
 // ==========================================
-// FONKSİYONLARI DIŞARI AKTARMA
+// 4. FONKSİYONLARI DIŞARI AKTARMA
 // ==========================================
 
 module.exports = {
