@@ -1,55 +1,71 @@
-//jwt doğrulaması için gerekli kütüphane 
-const jwt=require("jsonwebtoken");
 
-//kullanıcının oturmunu kontrol eden middleware fonksiyonu 
-function authMiddleware(req, res, next){
-    try{
-        //cookie içindeki jwtyi almak için 
-        const token = req.cookies.token;
+const jwt = require("jsonwebtoken"); // JWT doğrulama kütüphanesi.
+const User = require("../models/userModel"); // Kullanıcı modelini içeri aktarıyoruz.
 
-        //cookie de token yoksa erişimi engellemek için 
-        if(!token){
-            return res.status(401).json({
-                success: false,
-                message: "bu işlem için giriş yapmalısınız"
-            });
-        }
+// Her istekte kullanıcının oturumunu kontrol eder.
+async function authMiddleware(req, res, next) {
+  try {
+    // Tarayıcının gönderdiği token'ı Cookie içerisinden alıyoruz.
+    const token = req.cookies?.token;
 
-        //token ın geçerli olup olmadığının kontrolü 
-        //süresi dolmuş veya değiştirlmiş token kabul edilmez 
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET,
-            {
-                algorithms: ["HS256"]
-            }
-        );
-
-        //token içindeki kullanıcı kimliğini kontrol ediyor 
-        if(
-            typeof decoded.sub !== "string" ||
-            !/^[1-9]\d*$/.test(decoded.sub)
-        ){
-            return res.status(401).json({
-                success: false,
-                message: "geçersiz kullanıcı oturumu"
-            });
-        }
-        // kullanıcı kimliğini sonraki fonskiyona aktarma 
-        req.user={
-            id: Number(decoded.sub)
-        };
-
-        //kontrol başarılı olura sonraki fonksiyona geçer 
-        next();
-    }catch (error){
-        //token geçersiz olursa veya süresi dolarsa erişim engellenir 
-        return res.status(401).json({
-            success: false,
-            message: "oturum geçersiz veya süresi doldu"
-        });
+    // Cookie içerisinde token yoksa erişimi engelliyoruz.
+    if (!token) {
+      return res.status(401).json({
+        success: false,
+        message: "Bu işlem için giriş yapmalısınız."
+      });
     }
+
+    // JWT'nin imzasını ve geçerlilik süresini kontrol ediyoruz.
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET,
+      { algorithms: ["HS256"] }
+    );
+
+    // Token içerisindeki kullanıcı ID'sinin geçerli olup olmadığını kontrol ediyoruz.
+    if (
+      typeof decoded.sub !== "string" ||
+      !/^[1-9]\d*$/.test(decoded.sub)
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Geçersiz kullanıcı oturumu."
+      });
+    }
+
+    // Kullanıcıyı güncel bilgileriyle MySQL üzerinden buluyoruz.
+    const user = await User.getById(Number(decoded.sub));
+
+    // Kullanıcı veritabanında bulunmuyorsa oturumu reddediyoruz.
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Kullanıcı bulunamadı."
+      });
+    }
+
+    // Kullanıcının bilgilerini sonraki middleware ve controller'lara aktarıyoruz.
+    req.user = {
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      type: user.type
+    };
+
+    // Kimlik doğrulaması başarılı, sonraki işleme geçiyoruz.
+    next();
+
+  } catch (error) {
+    // JWT geçersizse veya veritabanı işlemi hata verirse isteği durduruyoruz.
+    console.error("Kimlik doğrulama hatası:", error.message);
+
+    return res.status(401).json({
+      success: false,
+      message: "Oturum geçersiz veya süresi dolmuş."
+    });
+  }
 }
 
-//middeware fonksiyonunu dışarı aktarımı 
-module.exports=authMiddleware;
+// Middleware fonksiyonunu dışarı aktarıyoruz.
+module.exports = authMiddleware;
