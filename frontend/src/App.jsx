@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 // Uygulama sayfalarını içeri aktarıyoruz.
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import Users from "./pages/Users";
 
 // Ortak sayfa iskeletini içeri aktarıyoruz.
 import MainLayout from "./layouts/MainLayout";
@@ -41,19 +42,38 @@ function App() {
   // Kullanıcının giriş yapıp yapmadığını belirliyoruz.
   const isAuthenticated = Boolean(user);
 
-  // Uygulama ilk açıldığında oturumu kontrol ediyoruz.
+
+  // ==========================================
+  // İLK OTURUM KONTROLÜ
+  // ==========================================
+
   useEffect(() => {
 
     let cancelled = false;
 
     async function checkSession() {
+
       try {
 
         const currentUser = await getCurrentUser();
 
         if (!cancelled) {
+
           setUser(currentUser);
           setError("");
+
+          // Yönetici olmayan kullanıcıların
+          // kullanıcı yönetimine erişimini engelliyoruz.
+          if (currentUser?.type !== "admin") {
+
+            setActivePage((previousPage) =>
+              previousPage === "users"
+                ? "dashboard"
+                : previousPage
+            );
+
+          }
+
         }
 
       } catch (error) {
@@ -70,6 +90,7 @@ function App() {
         }
 
       }
+
     }
 
     checkSession();
@@ -80,9 +101,14 @@ function App() {
 
   }, [retryCount]);
 
-  // Kullanıcı giriş yaptıktan sonra düzenli oturum kontrolü.
+
+  // ==========================================
+  // OTOMATİK OTURUM KONTROLÜ
+  // ==========================================
+
   useEffect(() => {
 
+    // Giriş yapılmamışsa kontrol başlatmıyoruz.
     if (!isAuthenticated) {
       return;
     }
@@ -123,8 +149,8 @@ function App() {
           // Kullanıcı bilgilerini güncelliyoruz.
           setUser(currentUser);
 
-          // Yönetici yetkisi kaldırılmışsa kullanıcılar
-          // sayfasına erişimi engelliyoruz.
+          // Yönetici yetkisi kaldırılmışsa
+          // kullanıcılar sayfasına erişimi engelliyoruz.
           if (currentUser.type !== "admin") {
 
             setActivePage((previousPage) =>
@@ -150,10 +176,14 @@ function App() {
         checking = false;
 
       }
+
     }
 
     // Her 30 saniyede bir oturum kontrolü yapıyoruz.
-    const intervalId = setInterval(validateSession, 30000);
+    const intervalId = setInterval(
+      validateSession,
+      30000
+    );
 
     // Kullanıcı sekmeye geri döndüğünde oturumu kontrol ediyoruz.
     function handleVisibilityChange() {
@@ -185,15 +215,22 @@ function App() {
 
   }, [isAuthenticated]);
 
-  // Başarılı giriş sonrasında oturumu doğruluyoruz.
+
+  // ==========================================
+  // GİRİŞ İŞLEMİ
+  // ==========================================
+
   async function handleLogin() {
 
+    // Başarılı giriş sonrasında oturumu doğruluyoruz.
     const currentUser = await getCurrentUser();
 
     if (!currentUser) {
+
       throw new Error(
         "Oturum oluşturulamadı. Lütfen tekrar giriş yapınız."
       );
+
     }
 
     setUser(currentUser);
@@ -205,11 +242,17 @@ function App() {
 
   }
 
-  // Kullanıcının çıkış yapmasını sağlıyoruz.
+
+  // ==========================================
+  // ÇIKIŞ İŞLEMİ
+  // ==========================================
+
   async function handleLogout() {
 
+    // Backend üzerinden JWT Cookie bilgisini temizliyoruz.
     await logoutUser();
 
+    // Kullanıcı bilgilerini sıfırlıyoruz.
     setUser(null);
     setError("");
     setSessionMessage("");
@@ -217,17 +260,27 @@ function App() {
 
   }
 
-  // Bağlantı hatasında tekrar deneme fonksiyonu.
+
+  // ==========================================
+  // BAĞLANTI HATASINDA TEKRAR DENE
+  // ==========================================
+
   function handleRetry() {
 
     setError("");
     setLoading(true);
 
-    setRetryCount((previousCount) => previousCount + 1);
+    setRetryCount(
+      (previousCount) => previousCount + 1
+    );
 
   }
 
-  // Menü üzerinden sayfa değiştirme fonksiyonu.
+
+  // ==========================================
+  // SAYFA GEÇİŞLERİ
+  // ==========================================
+
   function handleNavigate(page) {
 
     // Geçerli sayfaları belirliyoruz.
@@ -237,7 +290,8 @@ function App() {
       "settings"
     ];
 
-    // Giriş yapılmamışsa veya sayfa geçersizse işlem yapmıyoruz.
+    // Giriş yapılmamışsa veya sayfa geçersizse
+    // işlem yapmıyoruz.
     if (!user || !allowedPages.includes(page)) {
       return;
     }
@@ -252,42 +306,46 @@ function App() {
 
   }
 
-  // Aktif sayfanın içeriğini belirliyoruz.
+
+  // ==========================================
+  // AKTİF SAYFANIN İÇERİĞİ
+  // ==========================================
+
   function renderPage() {
 
     switch (activePage) {
 
+      // Kullanıcı yönetimi sayfası.
       case "users":
 
-        // Kullanıcı yönetimi için ek yetki kontrolü.
+        // Kullanıcı yönetimine yalnızca yönetici erişebilir.
         if (user.type !== "admin") {
           return <Dashboard user={user} />;
         }
 
-        // Kullanıcılar sayfası sonraki aşamada geliştirilecek.
-        return (
-          <section className="profile-card">
-            <h2>Kullanıcı Yönetimi</h2>
-            <p>
-              Kullanıcı ekleme, listeleme, düzenleme
-              ve silme işlemleri burada yer alacaktır.
-            </p>
-          </section>
-        );
+        // Gerçek kullanıcı yönetimi sayfasını gösteriyoruz.
+        return <Users />;
 
+
+      // Ayarlar sayfası.
       case "settings":
 
         // Ayarlar sayfası sonraki aşamada geliştirilecek.
         return (
           <section className="profile-card">
+
             <h2>Hesap Ayarları</h2>
+
             <p>
               Kullanıcı bilgileri ve şifre değiştirme
               işlemleri burada yer alacaktır.
             </p>
+
           </section>
         );
 
+
+      // Dashboard sayfası.
       case "dashboard":
       default:
 
@@ -297,11 +355,20 @@ function App() {
 
   }
 
-  // Oturum kontrolü sırasında gösterilecek ekran.
+
+  // ==========================================
+  // YÜKLENME EKRANI
+  // ==========================================
+
   if (loading) {
+
     return (
       <main className="app-status-page">
-        <section className="app-status-card" role="status">
+
+        <section
+          className="app-status-card"
+          role="status"
+        >
 
           <div className="loading-spinner"></div>
 
@@ -310,14 +377,22 @@ function App() {
           <p>Lütfen bekleyiniz.</p>
 
         </section>
+
       </main>
     );
+
   }
 
-  // Bağlantı hatası ekranı.
+
+  // ==========================================
+  // BAĞLANTI HATASI EKRANI
+  // ==========================================
+
   if (error) {
+
     return (
       <main className="app-status-page">
+
         <section className="app-status-card">
 
           <h2>Bağlantı Hatası</h2>
@@ -333,12 +408,19 @@ function App() {
           </button>
 
         </section>
+
       </main>
     );
+
   }
 
-  // Geçerli oturum varsa ortak Layout'u gösteriyoruz.
+
+  // ==========================================
+  // GİRİŞ YAPILMIŞSA YÖNETİM PANELİ
+  // ==========================================
+
   if (user) {
+
     return (
       <MainLayout
         user={user}
@@ -352,20 +434,35 @@ function App() {
 
       </MainLayout>
     );
+
   }
 
-  // Geçerli oturum yoksa giriş ekranını gösteriyoruz.
+
+  // ==========================================
+  // GİRİŞ YAPILMAMIŞSA LOGIN EKRANI
+  // ==========================================
+
   return (
     <>
+
+      {/* Oturum sona erdiğinde mesaj gösteriyoruz. */}
       {sessionMessage && (
-        <div className="session-message" role="alert">
+
+        <div
+          className="session-message"
+          role="alert"
+        >
           {sessionMessage}
         </div>
+
       )}
 
+      {/* Giriş sayfasını gösteriyoruz. */}
       <Login onLogin={handleLogin} />
+
     </>
   );
+
 }
 
 // App bileşenini dışarı aktarıyoruz.
