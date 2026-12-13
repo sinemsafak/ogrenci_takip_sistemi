@@ -1,0 +1,8 @@
+/* Kullanıcı yönetimi sayfasının genel yapısı */
+.users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
